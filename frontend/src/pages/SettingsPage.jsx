@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
+import { Settings, History } from 'lucide-react';
 import api from '../api/client';
 import { toISTString } from '../utils/time';
-import { SectionHero } from '../components/Visual';
+import { SectionHero, Panel } from '../components/Visual';
 
 export default function SettingsPage() {
   const [settings, setSettings] = useState(null);
@@ -31,7 +32,8 @@ export default function SettingsPage() {
 
       {msg && <div className="p-3 bg-emerald-50 text-emerald-700 rounded-lg text-sm">{msg}</div>}
 
-      <form onSubmit={handleSave} className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm grid grid-cols-1 md:grid-cols-3 gap-4">
+      <Panel title="Company Settings" subtitle="Working hours, grace periods, and default targets" icon={Settings} variant="settings">
+        <form onSubmit={handleSave} className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div>
           <label className="block text-xs font-medium text-slate-600 mb-1">Company Name</label>
           <input value={settings.company_name} onChange={(e) => setSettings({ ...settings, company_name: e.target.value })} className="w-full px-3 py-2 border rounded-lg text-sm" />
@@ -62,9 +64,9 @@ export default function SettingsPage() {
           </button>
         </div>
       </form>
+      </Panel>
 
-      <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-200 font-bold text-slate-900">Recent Audit Logs</div>
+      <Panel title="Recent Audit Logs" subtitle="Latest system and access events" icon={History} variant="analytics">
         <div className="overflow-x-auto">
           <table className="w-full text-xs text-left">
             <thead className="bg-slate-50 text-slate-600 border-b">
@@ -87,7 +89,7 @@ export default function SettingsPage() {
             </tbody>
           </table>
         </div>
-      </div>
+      </Panel>
     </div>
   );
 }

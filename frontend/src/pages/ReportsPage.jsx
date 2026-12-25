@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { Download } from 'lucide-react';
+import { Download, FileBarChart } from 'lucide-react';
 import api from '../api/client';
-import { SectionHero } from '../components/Visual';
+import { SectionHero, Panel } from '../components/Visual';
 
 export default function ReportsPage() {
   const [rows, setRows] = useState([]);
@@ -58,7 +58,7 @@ export default function ReportsPage() {
         <input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} className="px-3 py-2 bg-white border rounded-lg text-sm" />
       </div>
 
-      <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+      <Panel title="Report Data" subtitle="Attendance and productivity rows for the selected range" icon={FileBarChart} variant="reports">
         {rows.length === 0 ? (
           <div className="p-8 text-center text-sm text-slate-500">No report data available.</div>
         ) : (
@@ -89,7 +89,7 @@ export default function ReportsPage() {
             </table>
           </div>
         )}
-      </div>
+      </Panel>
     </div>
   );
 }

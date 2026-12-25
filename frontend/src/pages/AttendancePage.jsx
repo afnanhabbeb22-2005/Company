@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
+import { Clock } from 'lucide-react';
 import api from '../api/client';
 import { toISTTime } from '../utils/time';
-import { SectionHero } from '../components/Visual';
+import { SectionHero, Panel } from '../components/Visual';
 
 export default function AttendancePage() {
   const [records, setRecords] = useState([]);
@@ -21,7 +22,7 @@ export default function AttendancePage() {
         variant="clock"
       />
 
-      <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+      <Panel title="Attendance Records" subtitle="All logged attendance entries with IST times" icon={Clock} variant="clock">
         {loading ? (
           <div className="p-8 text-center text-sm text-slate-500">Loading attendance records...</div>
         ) : records.length === 0 ? (
@@ -60,7 +61,7 @@ export default function AttendancePage() {
             </table>
           </div>
         )}
-      </div>
+      </Panel>
     </div>
   );
 }

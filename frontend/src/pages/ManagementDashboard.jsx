@@ -11,7 +11,7 @@ import {
 import { Users, UserCheck, UserX, LogOut, Image, Target } from 'lucide-react';
 import api from '../api/client';
 import { toISTTime } from '../utils/time';
-import { SectionHero, StatCard } from '../components/Visual';
+import { SectionHero, StatCard, Panel } from '../components/Visual';
 
 export default function ManagementDashboard() {
   const [data, setData] = useState(null);
@@ -52,8 +52,7 @@ export default function ManagementDashboard() {
 
       {/* Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-          <h2 className="text-base font-bold text-slate-900 mb-4">Hourly Productivity Trend</h2>
+        <Panel title="Hourly Productivity Trend" variant="productivity">
           {data?.hourly_trend?.length === 0 ? (
             <div className="h-64 flex items-center justify-center text-sm text-slate-400">
               No productivity data available today.
@@ -71,10 +70,9 @@ export default function ManagementDashboard() {
               </ResponsiveContainer>
             </div>
           )}
-        </div>
+        </Panel>
 
-        <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-          <h2 className="text-base font-bold text-slate-900 mb-4">Project-Wise Productivity</h2>
+        <Panel title="Project-Wise Productivity" variant="projects">
           {data?.project_productivity?.length === 0 ? (
             <div className="h-64 flex items-center justify-center text-sm text-slate-400">
               No project productivity recorded today.
@@ -92,14 +90,16 @@ export default function ManagementDashboard() {
               </ResponsiveContainer>
             </div>
           )}
-        </div>
+        </Panel>
       </div>
 
       {/* Real-time Monitoring Table */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-200">
-          <h2 className="text-base font-bold text-slate-900">Real-Time Employee Monitoring</h2>
-        </div>
+      <Panel
+        title="Real-Time Employee Monitoring"
+        subtitle="Live login status and productivity per employee today"
+        icon={Users}
+        variant="analytics"
+      >
         {data?.monitoring_table?.length === 0 ? (
           <div className="p-8 text-center text-sm text-slate-500">
             No employee records found. Add employees in the Employees section.
@@ -140,7 +140,7 @@ export default function ManagementDashboard() {
             </table>
           </div>
         )}
-      </div>
+      </Panel>
     </div>
   );
 }

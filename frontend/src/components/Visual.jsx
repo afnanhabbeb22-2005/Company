@@ -206,4 +206,46 @@ export function StatCard({
   );
 }
 
+/**
+ * Card/panel wrapper with a subtle background illustration and a readable
+ * translucent content surface. Keeps visuals present without reducing
+ * legibility of tables, charts, or forms.
+ */
+export function Panel({
+  title,
+  subtitle,
+  icon: Icon,
+  variant = 'analytics',
+  children,
+  className = '',
+  actions,
+}) {
+  return (
+    <div className={`relative overflow-hidden rounded-2xl border border-white/50 shadow-md ${className}`}>
+      <div className="absolute inset-0 opacity-60">
+        <Illustration variant={variant} />
+      </div>
+      <div className="relative h-full rounded-2xl bg-white/90 backdrop-blur-sm">
+        {(title || actions) && (
+          <div className="flex items-start justify-between gap-3 px-5 py-4 border-b border-slate-200/80">
+            <div className="flex items-center gap-3 min-w-0">
+              {Icon && (
+                <div className="shrink-0 h-9 w-9 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center">
+                  <Icon className="w-4 h-4" />
+                </div>
+              )}
+              <div className="min-w-0">
+                {title && <h2 className="text-base font-bold text-slate-900">{title}</h2>}
+                {subtitle && <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>}
+              </div>
+            </div>
+            {actions && <div className="shrink-0">{actions}</div>}
+          </div>
+        )}
+        <div className="p-5">{children}</div>
+      </div>
+    </div>
+  );
+}
+
 export default Illustration;
