@@ -11,6 +11,7 @@ import {
 import { Users, UserCheck, UserX, LogOut, Image, Target } from 'lucide-react';
 import api from '../api/client';
 import { toISTTime } from '../utils/time';
+import { SectionHero, StatCard } from '../components/Visual';
 
 export default function ManagementDashboard() {
   const [data, setData] = useState(null);
@@ -26,21 +27,27 @@ export default function ManagementDashboard() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-slate-900">Management Overview</h1>
-        <p className="text-sm text-slate-500">Real-time workforce attendance and productivity metrics</p>
-      </div>
+      <SectionHero
+        title="Management Overview"
+        subtitle="Real-time workforce attendance and productivity metrics across all teams"
+        variant="analytics"
+      >
+        <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/15 text-white text-xs font-semibold backdrop-blur border border-white/25">
+          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          Live
+        </span>
+      </SectionHero>
 
       {/* Overview Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card title="Total Employees" value={data?.total_employees || 0} icon={Users} />
-        <Card title="Present Today" value={data?.present_today || 0} icon={UserCheck} />
-        <Card title="Currently Working" value={data?.currently_working || 0} icon={UserCheck} />
-        <Card title="Absent Today" value={data?.absent_today || 0} icon={UserX} />
-        <Card title="Logged Out" value={data?.logged_out_today || 0} icon={LogOut} />
-        <Card title="Images Completed Today" value={(data?.total_images_today || 0).toLocaleString()} icon={Image} />
-        <Card title="Total Daily Target" value={(data?.total_daily_target || 0).toLocaleString()} icon={Target} />
-        <Card title="Target Achievement" value={`${data?.target_achievement_percentage || 0}%`} icon={Target} />
+        <StatCard title="Total Employees" value={data?.total_employees || 0} icon={Users} variant="team" />
+        <StatCard title="Present Today" value={data?.present_today || 0} icon={UserCheck} variant="team" />
+        <StatCard title="Currently Working" value={data?.currently_working || 0} icon={UserCheck} variant="clock" />
+        <StatCard title="Absent Today" value={data?.absent_today || 0} icon={UserX} variant="analytics" />
+        <StatCard title="Logged Out" value={data?.logged_out_today || 0} icon={LogOut} variant="clock" />
+        <StatCard title="Images Completed Today" value={(data?.total_images_today || 0).toLocaleString()} icon={Image} variant="productivity" />
+        <StatCard title="Total Daily Target" value={(data?.total_daily_target || 0).toLocaleString()} icon={Target} variant="projects" />
+        <StatCard title="Target Achievement" value={`${data?.target_achievement_percentage || 0}%`} icon={Target} variant="analytics" />
       </div>
 
       {/* Charts */}
@@ -138,16 +145,4 @@ export default function ManagementDashboard() {
   );
 }
 
-function Card({ title, value, icon: Icon }) {
-  return (
-    <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
-      <div>
-        <div className="text-xs font-medium text-slate-500">{title}</div>
-        <div className="text-2xl font-bold text-slate-900 mt-1">{value}</div>
-      </div>
-      <div className="p-3 rounded-lg bg-slate-100 text-slate-700">
-        <Icon className="w-5 h-5" />
-      </div>
-    </div>
-  );
-}
+

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { FolderPlus, Users } from 'lucide-react';
 import api from '../api/client';
 import { useAuth } from '../context/AuthContext';
+import { SectionHero } from '../components/Visual';
 
 export default function ProjectsPage() {
   const { user } = useAuth();
@@ -43,22 +44,24 @@ export default function ProjectsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900">Projects</h1>
-          <p className="text-sm text-slate-500">
-            {isAdminOrMgr ? 'Create projects and assign employees' : 'Projects assigned to you'}
-          </p>
-        </div>
+      <SectionHero
+        title="Projects"
+        subtitle={
+          isAdminOrMgr
+            ? 'Create projects and assign employees to track productivity'
+            : 'Projects assigned to you'
+        }
+        variant="projects"
+      >
         {isAdminOrMgr && (
           <button
             onClick={() => setShowCreate(true)}
-            className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-semibold cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 bg-white text-emerald-700 rounded-lg text-sm font-semibold cursor-pointer hover:bg-emerald-50 transition-colors shadow-sm"
           >
             <FolderPlus className="w-4 h-4" /> New Project
           </button>
         )}
-      </div>
+      </SectionHero>
 
       {projects.length === 0 ? (
         <div className="bg-white p-8 rounded-xl border border-slate-200 text-center text-sm text-slate-500">

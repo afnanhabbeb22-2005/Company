@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Download } from 'lucide-react';
 import api from '../api/client';
+import { SectionHero } from '../components/Visual';
 
 export default function ReportsPage() {
   const [rows, setRows] = useState([]);
@@ -34,23 +35,23 @@ export default function ReportsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900">Reports & Exports</h1>
-          <p className="text-sm text-slate-500">Download attendance and productivity reports</p>
-        </div>
+      <SectionHero
+        title="Reports & Exports"
+        subtitle="Download attendance and productivity reports as CSV, Excel, or PDF"
+        variant="reports"
+      >
         <div className="flex flex-wrap gap-2">
-          <button onClick={() => downloadFile('csv')} className="flex items-center gap-1.5 px-3 py-2 bg-slate-800 text-white rounded-lg text-xs font-semibold cursor-pointer">
+          <button onClick={() => downloadFile('csv')} className="flex items-center gap-1.5 px-3 py-2 bg-slate-800 text-white rounded-lg text-xs font-semibold cursor-pointer hover:bg-slate-900 transition-colors">
             <Download className="w-3.5 h-3.5" /> CSV
           </button>
-          <button onClick={() => downloadFile('excel')} className="flex items-center gap-1.5 px-3 py-2 bg-emerald-600 text-white rounded-lg text-xs font-semibold cursor-pointer">
+          <button onClick={() => downloadFile('excel')} className="flex items-center gap-1.5 px-3 py-2 bg-emerald-600 text-white rounded-lg text-xs font-semibold cursor-pointer hover:bg-emerald-700 transition-colors">
             <Download className="w-3.5 h-3.5" /> Excel (.xlsx)
           </button>
-          <button onClick={() => downloadFile('pdf')} className="flex items-center gap-1.5 px-3 py-2 bg-red-600 text-white rounded-lg text-xs font-semibold cursor-pointer">
+          <button onClick={() => downloadFile('pdf')} className="flex items-center gap-1.5 px-3 py-2 bg-red-600 text-white rounded-lg text-xs font-semibold cursor-pointer hover:bg-red-700 transition-colors">
             <Download className="w-3.5 h-3.5" /> PDF
           </button>
         </div>
-      </div>
+      </SectionHero>
 
       <div className="flex flex-wrap gap-3">
         <input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} className="px-3 py-2 bg-white border rounded-lg text-sm" />

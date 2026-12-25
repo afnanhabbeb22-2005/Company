@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Plus, Search, UserX, UserCheck } from 'lucide-react';
 import api from '../api/client';
 import { useAuth } from '../context/AuthContext';
+import { SectionHero } from '../components/Visual';
 
 export default function EmployeesPage() {
   const { user } = useAuth();
@@ -59,20 +60,20 @@ export default function EmployeesPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900">Employee Management</h1>
-          <p className="text-sm text-slate-500">Manage workforce accounts, roles, and daily targets</p>
-        </div>
+      <SectionHero
+        title="Employee Management"
+        subtitle="Manage workforce accounts, roles, departments, and daily targets"
+        variant="team"
+      >
         {user?.role === 'super_admin' && (
           <button
             onClick={() => setShowModal(true)}
-            className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-semibold cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 bg-white text-blue-700 rounded-lg text-sm font-semibold cursor-pointer hover:bg-blue-50 transition-colors shadow-sm"
           >
             <Plus className="w-4 h-4" /> Add Employee
           </button>
         )}
-      </div>
+      </SectionHero>
 
       <div className="relative max-w-md">
         <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />

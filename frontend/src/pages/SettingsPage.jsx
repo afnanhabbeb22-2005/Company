@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import api from '../api/client';
+import { toISTString } from '../utils/time';
+import { SectionHero } from '../components/Visual';
 
 export default function SettingsPage() {
   const [settings, setSettings] = useState(null);
@@ -21,10 +23,11 @@ export default function SettingsPage() {
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-2xl font-bold text-slate-900">Company Settings & Audit Logs</h1>
-        <p className="text-sm text-slate-500">Configure working hours, grace periods, and default targets</p>
-      </div>
+      <SectionHero
+        title="Company Settings & Audit Logs"
+        subtitle="Configure working hours, grace periods, defaults, and review the audit trail"
+        variant="settings"
+      />
 
       {msg && <div className="p-3 bg-emerald-50 text-emerald-700 rounded-lg text-sm">{msg}</div>}
 
@@ -75,7 +78,7 @@ export default function SettingsPage() {
             <tbody className="divide-y divide-slate-100">
               {logs.map((l) => (
                 <tr key={l.id}>
-                  <td className="px-4 py-2.5 text-slate-500">{new Date(l.created_at).toLocaleString()}</td>
+                  <td className="px-4 py-2.5 text-slate-500">{toISTString(l.created_at)}</td>
                   <td className="px-4 py-2.5 font-semibold text-slate-800">{l.action}</td>
                   <td className="px-4 py-2.5 text-slate-600">{l.entity_type} #{l.entity_id}</td>
                   <td className="px-4 py-2.5 text-slate-500">{l.ip_address || '-'}</td>

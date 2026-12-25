@@ -10,6 +10,7 @@ import {
 } from 'recharts';
 import { Coffee, Play, Square, Target, CheckCircle2, Clock } from 'lucide-react';
 import api from '../api/client';
+import { SectionHero, StatCard } from '../components/Visual';
 
 const PERIODS = [
   '09:00-10:00',
@@ -141,9 +142,14 @@ export default function EmployeeDashboard() {
 
   return (
     <div className="space-y-6">
+      <SectionHero
+        title="My Dashboard"
+        subtitle={`Welcome back, ${dash?.full_name || ''}`}
+        variant="team"
+      />
+
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Welcome, {dash?.full_name}</h1>
           <p className="text-sm text-slate-500">
             Status: <span className="font-semibold text-blue-600">{dash?.attendance_status}</span>
             {session?.active && session.session?.project_name && (
@@ -175,10 +181,10 @@ export default function EmployeeDashboard() {
               </select>
               <button
                 onClick={handleStartShift}
-                disabled={projects.length === 0}
-                className="flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-400 text-white rounded-lg text-sm font-semibold cursor-pointer"
+                disabled={busy || projects.length === 0}
+                className="flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-400 text-white rounded-lg text-sm font-semibold cursor-pointer disabled:opacity-60"
               >
-                <Play className="w-4 h-4" /> Start Shift
+                <Play className="w-4 h-4" /> {busy ? 'Starting...' : 'Start Shift'}
               </button>
             </>
           ) : (
@@ -221,11 +227,11 @@ export default function EmployeeDashboard() {
 
       {/* Top Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        <StatCard title="Today's Target" value={dash?.daily_target?.toLocaleString() || 0} icon={Target} color="blue" />
-        <StatCard title="Completed Images" value={dash?.completed_images?.toLocaleString() || 0} icon={CheckCircle2} color="emerald" />
-        <StatCard title="Remaining Images" value={dash?.remaining_images?.toLocaleString() || 0} icon={Target} color="amber" />
-        <StatCard title="Completion %" value={`${dash?.completion_percentage || 0}%`} icon={CheckCircle2} color="indigo" />
-        <StatCard title="Working Hours" value={`${dash?.working_hours || 0}h`} icon={Clock} color="slate" />
+        <StatCard title="Today's Target" value={dash?.daily_target?.toLocaleString() || 0} icon={Target} variant="projects" />
+        <StatCard title="Completed Images" value={dash?.completed_images?.toLocaleString() || 0} icon={CheckCircle2} variant="productivity" />
+        <StatCard title="Remaining Images" value={dash?.remaining_images?.toLocaleString() || 0} icon={Target} variant="analytics" />
+        <StatCard title="Completion %" value={`${dash?.completion_percentage || 0}%`} icon={CheckCircle2} variant="reports" />
+        <StatCard title="Working Hours" value={`${dash?.working_hours || 0}h`} icon={Clock} variant="clock" />
       </div>
 
       {/* Progress Bar */}
@@ -324,23 +330,4 @@ export default function EmployeeDashboard() {
   );
 }
 
-function StatCard({ title, value, icon: Icon, color }) {
-  const colors = {
-    blue: 'bg-blue-50 text-blue-600',
-    emerald: 'bg-emerald-50 text-emerald-600',
-    amber: 'bg-amber-50 text-amber-600',
-    indigo: 'bg-indigo-50 text-indigo-600',
-    slate: 'bg-slate-100 text-slate-700',
-  };
-  return (
-    <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
-      <div>
-        <div className="text-xs font-medium text-slate-500">{title}</div>
-        <div className="text-2xl font-bold text-slate-900 mt-1">{value}</div>
-      </div>
-      <div className={`p-3 rounded-lg ${colors[color]}`}>
-        <Icon className="w-5 h-5" />
-      </div>
-    </div>
-  );
-}
+

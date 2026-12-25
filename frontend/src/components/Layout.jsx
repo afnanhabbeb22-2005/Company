@@ -65,7 +65,7 @@ export default function Layout({ children }) {
     <div className="min-h-screen flex bg-slate-50">
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-64 bg-slate-900 text-white transform transition-transform duration-200 lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 w-64 text-white transform transition-transform duration-200 lg:static lg:translate-x-0 bg-gradient-to-b from-slate-900 via-slate-900 to-blue-950 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >

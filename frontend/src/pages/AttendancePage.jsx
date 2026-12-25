@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import api from '../api/client';
 import { toISTTime } from '../utils/time';
+import { SectionHero } from '../components/Visual';
 
 export default function AttendancePage() {
   const [records, setRecords] = useState([]);
@@ -14,10 +15,11 @@ export default function AttendancePage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-slate-900">Attendance History</h1>
-        <p className="text-sm text-slate-500">Server-recorded login, logout, and working hours</p>
-      </div>
+      <SectionHero
+        title="Attendance History"
+        subtitle="Server-recorded login, logout, and working hours (displayed in IST)"
+        variant="clock"
+      />
 
       <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
         {loading ? (
