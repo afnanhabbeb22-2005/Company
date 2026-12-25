@@ -10,6 +10,7 @@ import {
 } from 'recharts';
 import { Users, UserCheck, UserX, LogOut, Image, Target } from 'lucide-react';
 import api from '../api/client';
+import { toISTTime } from '../utils/time';
 
 export default function ManagementDashboard() {
   const [data, setData] = useState(null);
@@ -117,7 +118,7 @@ export default function ManagementDashboard() {
                     </td>
                     <td className="px-6 py-3 text-slate-600">{row.project}</td>
                     <td className="px-6 py-3 text-slate-600">
-                      {row.login_time ? new Date(row.login_time).toLocaleTimeString() : '-'}
+                      {row.login_time ? toISTTime(row.login_time) : '-'}
                     </td>
                     <td className="px-6 py-3 font-semibold text-slate-900">{row.images_completed.toLocaleString()}</td>
                     <td className="px-6 py-3 text-slate-600">{row.daily_target.toLocaleString()}</td>

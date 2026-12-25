@@ -24,6 +24,28 @@ from app.services.audit import create_notification, log_audit
 router = APIRouter(prefix="/api/attendance", tags=["Attendance & Breaks"])
 
 
+def _utc(dt: Optional[datetime]) -> Optional[datetime]:
+    """Return a timezone-aware UTC datetime.
+
+    SQLite does not persist tzinfo, so datetimes round-tripped from the
+    database arrive naive (interpreted as UTC).  Normalise both naive and
+    aware values to aware UTC so duration calculations never mix naive and
+    aware datetimes.
+    """
+    if dt is None:
+        return None
+    if dt.tzinfo is None:
+        return dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
+
+
+def _diff_seconds(end: datetime, start: Optional[datetime]) -> int:
+    """Seconds between two datetimes, tolerant of naive/aware storage."""
+    if start is None:
+        return 0
+    return int((_utc(end) - _utc(start)).total_seconds())
+
+
 class StartShiftRequest(BaseModel):
     project_id: int
 
@@ -217,7 +239,7 @@ async def end_shift(
     open_brk = brk_res.scalar_one_or_none()
     if open_brk:
         open_brk.break_end = now
-        open_brk.duration_seconds = int((now - open_brk.break_start).total_seconds())
+        open_brk.duration_seconds = _diff_seconds(now, open_brk.break_start)
 
     ws.logout_time = now
     ws.status = "closed"
@@ -235,7 +257,7 @@ async def end_shift(
         attendance.total_break_seconds = total_brk
 
         # Total session seconds minus break seconds
-        session_secs = int((now - ws.login_time).total_seconds())
+        session_secs = _diff_seconds(now, ws.login_time)
         attendance.total_work_seconds += max(0, session_secs - total_brk)
 
     await log_audit(
@@ -296,7 +318,7 @@ async def end_break(
 
     now = utc_now()
     brk.break_end = now
-    brk.duration_seconds = int((now - brk.break_start).total_seconds())
+    brk.duration_seconds = _diff_seconds(now, brk.break_start)
 
     settings_obj = await _get_settings(db)
     if brk.duration_seconds > settings_obj.permitted_break_minutes * 60:

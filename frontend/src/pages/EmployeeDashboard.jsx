@@ -23,6 +23,21 @@ const PERIODS = [
   '17:00-18:00',
 ];
 
+const IST = 'Asia/Kolkata';
+
+function toIST(value) {
+  if (!value) return '';
+  try {
+    return new Date(value).toLocaleString('en-IN', {
+      timeZone: IST,
+      dateStyle: 'medium',
+      timeStyle: 'short',
+    });
+  } catch {
+    return String(value);
+  }
+}
+
 export default function EmployeeDashboard() {
   const [dash, setDash] = useState(null);
   const [session, setSession] = useState(null);
@@ -32,6 +47,7 @@ export default function EmployeeDashboard() {
   const [completedCount, setCompletedCount] = useState('');
   const [msg, setMsg] = useState({ type: '', text: '' });
   const [loading, setLoading] = useState(true);
+  const [busy, setBusy] = useState(false);
 
   const loadData = async () => {
     try {
@@ -58,26 +74,34 @@ export default function EmployeeDashboard() {
   }, []);
 
   const handleStartShift = async () => {
+    if (busy) return;
     if (!selectedProject) {
       setMsg({ type: 'error', text: 'Please select an assigned project first.' });
       return;
     }
+    setBusy(true);
     try {
       await api.post('/attendance/start-shift', { project_id: Number(selectedProject) });
       setMsg({ type: 'success', text: 'Shift started. Server timestamp recorded.' });
-      loadData();
+      await loadData();
     } catch (err) {
       setMsg({ type: 'error', text: err.response?.data?.detail || 'Could not start shift.' });
+    } finally {
+      setBusy(false);
     }
   };
 
   const handleEndShift = async () => {
+    if (busy) return;
+    setBusy(true);
     try {
-      await api.post('/attendance/end-shift');
-      setMsg({ type: 'success', text: 'Shift ended. Logout timestamp recorded.' });
-      loadData();
+      const res = await api.post('/attendance/end-shift');
+      setMsg({ type: 'success', text: `Shift ended. Logout timestamp recorded at ${toIST(res.data?.logout_time)}.` });
+      await loadData();
     } catch (err) {
       setMsg({ type: 'error', text: err.response?.data?.detail || 'Could not end shift.' });
+    } finally {
+      setBusy(false);
     }
   };
 
@@ -125,6 +149,9 @@ export default function EmployeeDashboard() {
             {session?.active && session.session?.project_name && (
               <> · Active Project: <span className="font-semibold text-slate-800">{session.session.project_name}</span></>
             )}
+            {session?.active && session.session?.login_time && (
+              <> · Login: <span className="font-semibold text-slate-800">{toIST(session.session.login_time)}</span></>
+            )}
           </p>
         </div>
 
@@ -158,7 +185,8 @@ export default function EmployeeDashboard() {
             <>
               <button
                 onClick={handleBreakToggle}
-                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer ${
+                disabled={busy}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer disabled:opacity-50 ${
                   session.active_break
                     ? 'bg-amber-600 hover:bg-amber-700 text-white'
                     : 'bg-amber-100 hover:bg-amber-200 text-amber-800'
@@ -169,9 +197,10 @@ export default function EmployeeDashboard() {
               </button>
               <button
                 onClick={handleEndShift}
-                className="flex items-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg text-sm font-semibold cursor-pointer"
+                disabled={busy}
+                className="flex items-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg text-sm font-semibold cursor-pointer disabled:opacity-50"
               >
-                <Square className="w-4 h-4" /> End Shift
+                <Square className="w-4 h-4" /> {busy ? 'Working...' : 'End Shift'}
               </button>
             </>
           )}

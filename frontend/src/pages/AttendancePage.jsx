@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import api from '../api/client';
+import { toISTTime } from '../utils/time';
 
 export default function AttendancePage() {
   const [records, setRecords] = useState([]);
@@ -47,8 +48,8 @@ export default function AttendancePage() {
                         {r.status}
                       </span>
                     </td>
-                    <td className="px-6 py-3 text-slate-600">{r.login_time ? new Date(r.login_time).toLocaleTimeString() : '-'}</td>
-                    <td className="px-6 py-3 text-slate-600">{r.logout_time ? new Date(r.logout_time).toLocaleTimeString() : '-'}</td>
+<td className="px-6 py-3 text-slate-600">{r.login_time ? toISTTime(r.login_time) : '-'}</td>
+                     <td className="px-6 py-3 text-slate-600">{r.logout_time ? toISTTime(r.logout_time) : '-'}</td>
                     <td className="px-6 py-3 font-medium">{r.total_work_hours}h</td>
                     <td className="px-6 py-3 text-slate-600">{r.total_break_minutes}m</td>
                   </tr>
