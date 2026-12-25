@@ -29,7 +29,10 @@ export default function LoginPage() {
         navigate('/dashboard');
       }
     } catch (err) {
-      setError(err.response?.data?.detail || 'Invalid Employee ID or password.');
+      setError(
+        err.response?.data?.detail ||
+          'Invalid Employee ID or password. Use your employee ID code (e.g. EMP001), not the numeric database ID.'
+      );
     } finally {
       setLoading(false);
     }
@@ -89,6 +92,11 @@ export default function LoginPage() {
                 autoComplete="username"
               />
             </div>
+            {role === 'employee' && (
+              <p className="mt-1.5 text-xs text-slate-500">
+                Use your employee ID code (e.g. <span className="font-semibold">EMP001</span>). This is not the numeric database ID.
+              </p>
+            )}
           </div>
 
           <div>
